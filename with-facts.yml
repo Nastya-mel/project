@@ -1,0 +1,9 @@
+---
+- name: Замер времени со сбором фактов
+  hosts: web1
+  gather_facts: true
+
+  tasks:
+    - name: Вывод постоянного сообщения
+      ansible.builtin.debug:
+        msg: "Проверка времени выполнения плейбука"

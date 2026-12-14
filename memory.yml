@@ -1,0 +1,12 @@
+---
+- name: Настройка памяти PostgreSQL на основе фактов
+  hosts: web1
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Создание файла конфигурации памяти PostgreSQL
+      ansible.builtin.template:
+        src: templates/pg-memory.conf.j2
+        dest: /etc/pg-memory.conf
+        mode: '0644'
